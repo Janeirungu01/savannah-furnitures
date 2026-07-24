@@ -7,10 +7,18 @@ interface Props {
   variant?: "card" | "thumb" | "modal";
 }
 
+const sizeClasses: Record<NonNullable<Props["variant"]>, string> = {
+  card: "relative flex aspect-square items-center justify-center overflow-hidden [&>svg]:h-[46%] [&>svg]:w-[46%] [&>img]:h-full [&>img]:w-full [&>img]:object-cover",
+  thumb:
+    "flex h-11 w-11 items-center justify-center overflow-hidden rounded-card [&>svg]:h-3/5 [&>svg]:w-3/5 [&>img]:h-full [&>img]:w-full [&>img]:object-cover",
+  modal:
+    "flex min-h-[260px] items-center justify-center overflow-hidden [&>svg]:h-1/2 [&>svg]:w-1/2 [&>img]:h-full [&>img]:w-full [&>img]:object-cover",
+};
+
 export default function ProductMedia({ product, variant = "card" }: Props) {
   const category = categoryMap[product.category];
   const Icon = categoryIcons[product.category];
-  const className = variant === "thumb" ? "admin-thumb" : variant === "modal" ? "modal-media" : "card-media";
+  const className = sizeClasses[variant];
 
   if (product.image) {
     return (

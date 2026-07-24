@@ -9,14 +9,14 @@ export default function App() {
   const { products } = useProducts();
 
   return (
-    <div className="app">
+    <div className="flex min-h-screen flex-col">
       <Header />
       <Routes>
         <Route path="/" element={<Storefront />} />
         <Route path="/admin" element={<AdminDashboard />} />
       </Routes>
-      <footer>
-        <div className="container">
+      <footer className="mt-auto border-t border-line py-8">
+        <div className="container mx-auto flex flex-wrap justify-between gap-2.5 px-6 text-[13px] text-ink-soft sm:px-4">
           <span>© {new Date().getFullYear()} MSITU Furniture</span>
           <span>Nairobi, Kenya · Prices in KES</span>
         </div>

@@ -19,34 +19,52 @@ export default function ProductModal({ product, onClose, onAdd }: Props) {
   const unitPrice = product.onSale && product.salePrice ? product.salePrice : product.price;
 
   return (
-    <div className="overlay" onClick={onClose}>
-      <div className="modal" style={{ position: "relative" }} onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/50 p-5"
+      onClick={onClose}
+    >
+      <div
+        className="relative grid max-h-[88vh] w-full max-w-3xl grid-cols-1 overflow-y-auto rounded-card bg-white sm:grid-cols-2"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          className="absolute right-4 top-4 flex h-[34px] w-[34px] items-center justify-center rounded-full border border-line bg-white"
+          onClick={onClose}
+        >
           <IconClose />
         </button>
-        <ProductMedia product={product} variant="modal" />
-        <div className="modal-body">
-          <div className="card-cat">{category.label}</div>
-          <h2 style={{ fontSize: 26, marginTop: 6 }}>{product.name}</h2>
-          <div className="card-prices" style={{ marginTop: 10 }}>
-            <span className={"price-now" + (!product.onSale ? " no-sale" : "")} style={{ fontSize: 20 }}>
+        <div className="bg-linen-deep">
+          <ProductMedia product={product} variant="modal" />
+        </div>
+        <div className="flex flex-col p-7">
+          <div className="text-[11px] uppercase tracking-[0.1em] text-ink-soft">{category.label}</div>
+          <h2 className="mt-1.5 text-[26px]">{product.name}</h2>
+          <div className="mt-2.5 flex items-baseline gap-2">
+            <span className={`text-xl font-mono font-semibold ${product.onSale ? "text-brick" : "text-ink"}`}>
               {formatKES(unitPrice)}
             </span>
-            {product.onSale && <span className="price-was">{formatKES(product.price)}</span>}
+            {product.onSale && (
+              <span className="font-mono text-xs text-ink-soft line-through">{formatKES(product.price)}</span>
+            )}
           </div>
-          <p style={{ color: "var(--ink-soft)", lineHeight: 1.6, marginTop: 16, fontSize: 14 }}>
-            {product.description}
-          </p>
-          <div className="qty-row">
-            <div className="qty-control">
-              <button onClick={() => setQty((q) => Math.max(1, q - 1))}>–</button>
-              <span>{qty}</span>
-              <button onClick={() => setQty((q) => Math.min(product.stock, q + 1))}>+</button>
+          <p className="mt-4 text-sm leading-relaxed text-ink-soft">{product.description}</p>
+          <div className="my-5 flex items-center gap-3.5">
+            <div className="flex items-center rounded-full border border-line">
+              <button className="h-[34px] w-[34px] text-base" onClick={() => setQty((q) => Math.max(1, q - 1))}>
+                –
+              </button>
+              <span className="w-7 text-center font-mono">{qty}</span>
+              <button
+                className="h-[34px] w-[34px] text-base"
+                onClick={() => setQty((q) => Math.min(product.stock, q + 1))}
+              >
+                +
+              </button>
             </div>
-            <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>{product.stock} in stock</span>
+            <span className="text-xs text-ink-soft">{product.stock} in stock</span>
           </div>
           <button
-            className="btn btn-primary"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-linen transition-colors hover:bg-walnut-dark"
             onClick={() => {
               onAdd(product, qty);
               onClose();

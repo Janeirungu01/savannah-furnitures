@@ -78,77 +78,85 @@ export default function AdminDashboard() {
   const lowStock = products.filter((p) => p.stock <= 3).length;
 
   return (
-    <div className="admin-shell">
-      <div className="admin-sidebar">
-        <button className="admin-nav-btn active">Products</button>
+    <div className="flex min-h-[calc(100vh-76px)] flex-col md:flex-row">
+      <div className="flex gap-1 overflow-x-auto border-b border-line p-3.5 md:w-[220px] md:flex-shrink-0 md:flex-col md:border-b-0 md:border-r md:p-7">
+        <button className="whitespace-nowrap rounded-md bg-ink px-3.5 py-2.5 text-left text-sm font-medium text-linen">
+          Products
+        </button>
       </div>
-      <div className="admin-main">
-        <div className="stat-row">
-          <div className="stat-card">
-            <div className="stat-num">{totalProducts}</div>
-            <div className="stat-label">Total products</div>
+      <div className="min-w-0 flex-1 p-5 md:p-8">
+        <div className="mb-8 grid grid-cols-1 gap-[18px] sm:grid-cols-3">
+          <div className="rounded-card border border-line bg-white p-5">
+            <div className="font-display text-[32px] font-bold">{totalProducts}</div>
+            <div className="mt-1 text-xs uppercase tracking-[0.08em] text-ink-soft">Total products</div>
           </div>
-          <div className="stat-card">
-            <div className="stat-num">{onSaleCount}</div>
-            <div className="stat-label">On sale</div>
+          <div className="rounded-card border border-line bg-white p-5">
+            <div className="font-display text-[32px] font-bold">{onSaleCount}</div>
+            <div className="mt-1 text-xs uppercase tracking-[0.08em] text-ink-soft">On sale</div>
           </div>
-          <div className="stat-card">
-            <div className="stat-num">{lowStock}</div>
-            <div className="stat-label">Low stock (≤3)</div>
+          <div className="rounded-card border border-line bg-white p-5">
+            <div className="font-display text-[32px] font-bold">{lowStock}</div>
+            <div className="mt-1 text-xs uppercase tracking-[0.08em] text-ink-soft">Low stock (≤3)</div>
           </div>
         </div>
 
-        <div className="section-heading">
-          <h2 style={{ fontSize: 22 }}>Catalog</h2>
-          <button className="btn btn-primary btn-sm" onClick={openAdd}>
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2.5">
+          <h2 className="text-[22px]">Catalog</h2>
+          <button
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[13px] font-semibold text-linen transition-colors hover:bg-walnut-dark"
+            onClick={openAdd}
+          >
             <IconPlus /> Add product
           </button>
         </div>
 
-        <div className="admin-table-wrap">
-          <div className="admin-row head">
+        <div className="overflow-hidden rounded-card border border-line bg-white">
+          <div className="grid grid-cols-[44px_1.4fr_1fr_auto] items-center gap-3.5 bg-linen-deep px-[18px] py-3.5 text-[11px] uppercase tracking-[0.08em] text-ink-soft md:grid-cols-[56px_2fr_1fr_1fr_1fr_auto]">
             <span />
             <span>Name</span>
-            <span className="col-cat">Category</span>
+            <span className="hidden md:block">Category</span>
             <span>Price</span>
-            <span className="col-stock">Stock</span>
+            <span className="hidden md:block">Stock</span>
             <span />
           </div>
           {products.map((p) => (
-            <div className="admin-row" key={p.id}>
-              <div className="admin-thumb">
+            <div
+              className="grid grid-cols-[44px_1.4fr_1fr_auto] items-center gap-3.5 border-b border-line px-[18px] py-3.5 last:border-b-0 md:grid-cols-[56px_2fr_1fr_1fr_1fr_auto]"
+              key={p.id}
+            >
+              <div className="h-11 w-11 overflow-hidden rounded-card bg-linen-deep">
                 <ProductMedia product={p} variant="thumb" />
               </div>
               <div>
-                <div style={{ fontWeight: 600, fontSize: 14 }}>{p.name}</div>
-                {p.onSale && <div style={{ fontSize: 11, color: "var(--brick)" }}>On sale</div>}
+                <div className="text-sm font-semibold">{p.name}</div>
+                {p.onSale && <div className="text-[11px] text-brick">On sale</div>}
               </div>
-              <div className="col-cat" style={{ fontSize: 13, color: "var(--ink-soft)" }}>
-                {categoryMap[p.category].label}
-              </div>
-              <div className="mono" style={{ fontSize: 13 }}>
+              <div className="hidden text-sm text-ink-soft md:block">{categoryMap[p.category].label}</div>
+              <div className="font-mono text-[13px]">
                 {formatKES(p.onSale && p.salePrice ? p.salePrice : p.price)}
                 {p.onSale && (
-                  <div style={{ fontSize: 11, textDecoration: "line-through", color: "var(--ink-soft)" }}>
-                    {formatKES(p.price)}
-                  </div>
+                  <div className="text-[11px] text-ink-soft line-through">{formatKES(p.price)}</div>
                 )}
               </div>
-              <div className="col-stock mono" style={{ fontSize: 13 }}>
-                {p.stock}
-              </div>
-              <div className="row-actions">
-                <button className="icon-sm" onClick={() => openEdit(p)}>
+              <div className="hidden font-mono text-[13px] md:block">{p.stock}</div>
+              <div className="flex gap-1.5">
+                <button
+                  className="flex h-[30px] w-[30px] items-center justify-center rounded-full border border-line bg-white"
+                  onClick={() => openEdit(p)}
+                >
                   <IconEdit />
                 </button>
-                <button className="icon-sm" onClick={() => remove(p.id)}>
+                <button
+                  className="flex h-[30px] w-[30px] items-center justify-center rounded-full border border-line bg-white"
+                  onClick={() => remove(p.id)}
+                >
                   <IconTrash />
                 </button>
               </div>
             </div>
           ))}
           {products.length === 0 && (
-            <div className="empty-state">No products yet. Add your first piece to the catalog.</div>
+            <div className="py-16 text-center text-ink-soft">No products yet. Add your first piece to the catalog.</div>
           )}
         </div>
       </div>
@@ -162,7 +170,11 @@ export default function AdminDashboard() {
           onSave={save}
         />
       )}
-      {toast && <div className="toast">{toast}</div>}
+      {toast && (
+        <div className="fixed bottom-5 left-1/2 z-[100] -translate-x-1/2 rounded-full bg-ink px-[22px] py-3 text-[13px] text-linen shadow-card">
+          {toast}
+        </div>
+      )}
     </div>
   );
 }
